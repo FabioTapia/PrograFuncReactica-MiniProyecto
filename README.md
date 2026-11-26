@@ -26,7 +26,7 @@ def procesar_mensaje(mensaje: String, clave: Int, cifrar: (Char, Int) => Char): 
 ```
 
 **¿Por qué es una función de orden superior?**
-Porque recibe otra función (`cifrar`) como parámetro, necesario para no modificar la funcion principal y facilitando su uso.
+## Porque recibe otra función (`cifrar`) como parámetro, necesario para no modificar la funcion principal y facilitando su uso.
 ---
 
 ### Lambda César (cifrado por desplazamiento)
@@ -75,9 +75,7 @@ procesar_mensaje("IXQFLRQDO", -3, cesar)
 // Resultado: Success(FUNCIONAL)
 ```
 
-![Captura César](img/captura_cesar.png)
-
-<img width="578" height="235" alt="captura_cesar" src="https://github.com/user-attachments/assets/ca3b5a95-4cc3-4b9b-8b63-29f8fff80a12" />
+![Captura César](<img width="578" height="235" alt="captura_cesar" src="https://github.com/user-attachments/assets/ca3b5a95-4cc3-4b9b-8b63-29f8fff80a12" />)
 
 ---
 
