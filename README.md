@@ -27,6 +27,7 @@ def procesar_mensaje(mensaje: String, clave: Int, cifrar: (Char, Int) => Char): 
 
 **¿Por qué es una función de orden superior?**
 ## Porque recibe otra función (`cifrar`) como parámetro, necesario para no modificar la funcion principal y facilitando su uso.
+
 ---
 
 ### Lambda César (cifrado por desplazamiento)
@@ -115,7 +116,7 @@ procesar_mensaje("vfdid", 5, xor)
 
 **Resultado final:** "vfdid"
 
-###Captura Caso XOR
+### Captura Caso XOR
 
 <img width="585" height="213" alt="captura_xor" src="https://github.com/user-attachments/assets/337b9005-47a7-492e-9e0d-1dd93ef763ab" />
 
@@ -143,7 +144,7 @@ procesar_mensaje("", 3, cesar)
 // Resultado: Success()
 ```
 
-###Errores y Success con Cesar
+### Errores y Success con Cesar
 
 <img width="813" height="299" alt="Manejo_errores_cesar" src="https://github.com/user-attachments/assets/bae98b0b-2d22-44e1-a13e-91eab30d1e95" />
 
@@ -161,7 +162,7 @@ procesar_mensaje("", 5, xor)
 // Resultado: Success()
 ```
 
-###Success con XOR
+### Success con XOR
 
 <img width="653" height="220" alt="caputra_succes_XOR" src="https://github.com/user-attachments/assets/fc8fdda6-8ec2-4ada-9519-028ee4be246b" />
 
@@ -169,7 +170,7 @@ procesar_mensaje("", 5, xor)
 
 ---
 
-## Captura general del código
+### Captura general del código
 
 <img width="2258" height="914" alt="codigo_en_general" src="https://github.com/user-attachments/assets/2fe6dd22-d8d0-45cd-9da7-09dd2c1133d0" />
 
