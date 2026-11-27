@@ -6,7 +6,7 @@ Este proyecto implementa un motor de cifrado utilizando funciones de orden super
 
 ---
 
-## Actividad 1: Implementación de Funciones
+## 1) Implementación de Funciones
 
 ### Función de orden superior: `procesar_mensaje`
 
@@ -59,7 +59,7 @@ val xor: (Char, Int) => Char = (c, k) => (c ^ k).toChar
 
 ---
 
-## Actividad 2: Pruebas de Cifrado y Descifrado
+## 2) Pruebas de Cifrado y Descifrado
 
 ### Caso 1: Cifrado César
 
@@ -75,7 +75,9 @@ procesar_mensaje("IXQFLRQDO", -3, cesar)
 // Resultado: Success(FUNCIONAL)
 ```
 
-![Captura César](<img width="578" height="235" alt="captura_cesar" src="https://github.com/user-attachments/assets/ca3b5a95-4cc3-4b9b-8b63-29f8fff80a12" />)
+### Captura Caso Cesar
+
+<img width="578" height="235" alt="captura_cesar" src="https://github.com/user-attachments/assets/ca3b5a95-4cc3-4b9b-8b63-29f8fff80a12" />
 
 ---
 
@@ -113,13 +115,13 @@ procesar_mensaje("vfdid", 5, xor)
 
 **Resultado final:** "vfdid"
 
-**Explicación:** XOR tiene la propiedad de que aplicar la misma operación dos veces con la misma clave devuelve el valor original: `(x ⊕ k) ⊕ k = x`. Por eso no se necesita una lógica inversa como en César.
+###Captura Caso XOR
 
-![Captura XOR](img/captura_xor.png)
+<img width="585" height="213" alt="captura_xor" src="https://github.com/user-attachments/assets/337b9005-47a7-492e-9e0d-1dd93ef763ab" />
 
 ---
 
-## Actividad 3: Manejo de Errores
+## 3) Manejo de Errores
 
 ### Pruebas con César
 
@@ -129,7 +131,7 @@ procesar_mensaje("ESTÁ ROTO", 4, cesar)
 // Resultado: Failure(java.lang.IllegalArgumentException: Carácter no válido: ' ' (solo letras mayúsculas))
 ```
 
-**2. Clave inválida (k = 180):**
+**2. Clave muy alta (k = 180):**
 ```scala
 procesar_mensaje("FUNCIONAL", 180, cesar)
 // Resultado: Failure(java.lang.IllegalArgumentException: Clave inválida: 180 (debe ser menor a 100))
@@ -140,6 +142,10 @@ procesar_mensaje("FUNCIONAL", 180, cesar)
 procesar_mensaje("", 3, cesar)
 // Resultado: Success()
 ```
+
+###Errores y Success con Cesar
+
+<img width="813" height="299" alt="Manejo_errores_cesar" src="https://github.com/user-attachments/assets/bae98b0b-2d22-44e1-a13e-91eab30d1e95" />
 
 ### Pruebas con XOR
 
@@ -155,9 +161,11 @@ procesar_mensaje("", 5, xor)
 // Resultado: Success()
 ```
 
-**Explicación:** XOR no falla con caracteres especiales porque trabaja a nivel de bits sobre el código del carácter, así que `c ^ k` siempre se puede calcular. César, en cambio, depende del alfabeto y por eso necesita validación.
+###Success con XOR
 
-![Captura errores](img/captura_errores.png)
+<img width="653" height="220" alt="caputra_succes_XOR" src="https://github.com/user-attachments/assets/fc8fdda6-8ec2-4ada-9519-028ee4be246b" />
+
+**Por qué no dio error en la lambda XOR?:** Porque  esta lambda trabaja a nivel de bits sobre el código del carácter, así que `c ^ k` siempre se puede calcular, por el otro lado, la lambda Cesar depende del alfabeto y por eso necesita validación
 
 ---
 
@@ -171,14 +179,15 @@ procesar_mensaje("", 5, xor)
 
 ### 1. ¿Por qué el método XOR es su propia función inversa utilizando el mismo operador `^`, mientras que el César requiere invertir el signo de la clave?
 
-XOR tiene la propiedad `(x ⊕ k) ⊕ k = x`. Al aplicar XOR dos veces con la misma clave, los bits se cancelan y se recupera el valor original. César es una suma modular: `(pos + k) mod 26`. Para revertirla hay que restar, lo que equivale a usar `k` negativo.
+XOR tiene la propiedad `(x ⊕ k) ⊕ k = x`. Al aplicar XOR dos veces con la misma clave, los bits se cancelan y se recupera el valor original. 
+En cambio, césar es una suma modular: `(pos + k) mod 26`. Para revertirla hay que restar, osea usar una clave negativa
 
 ### 2. ¿Qué ventajas ofrece el uso de `map` sobre un bucle `for` tradicional en este contexto?
 
-- **Inmutabilidad:** `map` no modifica el mensaje original, devuelve una nueva cadena. Un bucle `for` con variables mutables puede causar efectos secundarios.
+- **Inmutabilidad:** `map` no modifica el mensaje original, devuelve una nueva cadena. Un bucle `for` con variables mutables puede causar efectos secundarios, por eso para este caso es mejor la manera funcional
 - **Concisión:** `map` expresa el "qué" (transformar cada carácter) sin el "cómo" (iterar con índice).
-- **Composición:** `map` se encadena fácilmente con otras operaciones funcionales (`filter`, `flatMap`).
-- **Paralelización:** al ser inmutable, `map` puede ejecutarse en paralelo sin riesgo de corrupción de datos.
+- **Composición:** `map` se puede usar fácilmente con otras operaciones funcionales (`filter`, `flatMap`).
+- **Paralelización:** al ser inmutable, `map` puede ejecutarse sin riesgo de que se cambie el dato o modfique otro.
 
 ### 3. ¿Cómo ayuda el tipado estático a prevenir errores al pasar funciones como argumentos?
 
@@ -194,5 +203,5 @@ Si se pasa una lambda con tipo incorrecto, el compilador de Scala rechaza el có
 
 Este mini proyecto demuestra el uso de funciones de orden superior en Scala. Al pasar lambdas como parámetros se logra:
 - **Flexibilidad:** la misma función `procesar_mensaje` sirve para César y XOR sin modificar su código.
-- **Robustez:** el uso de `Try` captura excepciones y evita que el programa colapse.
+- **Robustez:** el uso de `Try` captura excepciones y evita que el programa explote
 - **Concisión:** las lambdas expresan la lógica de cifrado en pocas líneas.
