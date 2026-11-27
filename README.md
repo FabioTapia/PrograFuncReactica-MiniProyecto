@@ -26,6 +26,7 @@ def procesar_mensaje(mensaje: String, clave: Int, cifrar: (Char, Int) => Char): 
 ```
 
 **¿Por qué es una función de orden superior?**
+
 ## Porque recibe otra función (`cifrar`) como parámetro, necesario para no modificar la funcion principal y facilitando su uso.
 
 ---
