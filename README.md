@@ -21,7 +21,10 @@ La función aplica `map` sobre el mensaje y envuelve todo en un `Try` para captu
 import scala.util.Try
 
 def procesar_mensaje(mensaje: String, clave: Int, cifrar: (Char, Int) => Char): Try[String] = {
-  Try(mensaje.map(c => cifrar(c, clave)))
+  Try {
+    if (mensaje == null || mensaje.isEmpty) throw new IllegalArgumentException("El mensaje está vacío o es nulo")
+    mensaje.map(c => cifrar(c, clave))
+  }
 }
 ```
 
@@ -31,32 +34,36 @@ def procesar_mensaje(mensaje: String, clave: Int, cifrar: (Char, Int) => Char): 
 
 ---
 
-### Lambda César (cifrado por desplazamiento)
+### Función César (cifrado por desplazamiento)
 
 **Fórmula:** `E(x, k) = (pos(x) + k) mod 26`
 
 ```scala
-val cesar: (Char, Int) => Char = (c, k) => {
-  if (!c.isUpper) throw new IllegalArgumentException(s"Carácter no válido: '$c' (solo letras mayúsculas)")
+def cesar(c: Char, k: Int): Char = {
+  if (c < 'A' || c > 'Z') throw new IllegalArgumentException(s"Carácter no válido: '$c' (solo letras mayúsculas A-Z)")
   if (k > 100) throw new IllegalArgumentException(s"Clave inválida: $k (debe ser menor a 100)")
-  ('A' + (c - 'A' + k) % 26).toChar
+  ('A' + ((c - 'A' + k) % 26 + 26) % 26).toChar
 }
 ```
 
-**Validaciónes que tiene la lambda:**
+**Validaciónes que tiene la función:**
 - Rechaza caracteres que no sean letras mayúsculas (espacios, las minúsculas los números o símbolos)
 - Rechaza claves mayores a 100, si es grande lanza un error
+- El `+ 26` antes del `% 26` permite manejar claves negativas (necesario para el descifrado con k = -3)
 
 ---
 
-### Lambda XOR (cifrado lógico)
+### Función XOR (cifrado lógico)
 
 **Fórmula:** `E(x, k) = ASCII(x) ⊕ k`
 
-La lambda aplica XOR a nivel de bits entre el código del carácter y la clave, usando el operador `^`.
+La función aplica XOR a nivel de bits entre el código del carácter y la clave, usando el operador `^`.
 
 ```scala
-val xor: (Char, Int) => Char = (c, k) => (c ^ k).toChar
+def xor(c: Char, k: Int): Char = {
+  if (k < 0 || k > 127) throw new IllegalArgumentException(s"Clave inválida para XOR: $k (debe estar entre 0 y 127)")
+  (c ^ k).toChar
+}
 ```
 
 ---
@@ -130,7 +137,7 @@ procesar_mensaje("vfdid", 5, xor)
 **1. Carácter no soportado ("ESTÁ ROTO"):**
 ```scala
 procesar_mensaje("ESTÁ ROTO", 4, cesar)
-// Resultado: Failure(java.lang.IllegalArgumentException: Carácter no válido: ' ' (solo letras mayúsculas))
+// Resultado: Failure(java.lang.IllegalArgumentException: Carácter no válido: 'Á' (solo letras mayúsculas A-Z))
 ```
 
 **2. Clave muy alta (k = 180):**
@@ -142,16 +149,22 @@ procesar_mensaje("FUNCIONAL", 180, cesar)
 **3. Mensaje vacío:**
 ```scala
 procesar_mensaje("", 3, cesar)
-// Resultado: Success()
+// Resultado: Failure(java.lang.IllegalArgumentException: El mensaje está vacío o es nulo)
 ```
 
-### Errores y Success con Cesar
+**4. Mensaje nulo:**
+```scala
+procesar_mensaje(null, 3, cesar)
+// Resultado: Failure(java.lang.IllegalArgumentException: El mensaje está vacío o es nulo)
+```
+
+### Errores y Failure con Cesar
 
 <img width="813" height="299" alt="Manejo_errores_cesar" src="https://github.com/user-attachments/assets/bae98b0b-2d22-44e1-a13e-91eab30d1e95" />
 
 ### Pruebas con XOR
 
-**1. Mensaje con caracteres especiales:**
+**1. Mensaje con caracteres especiales (XOR los soporta):**
 ```scala
 procesar_mensaje("hola mundo! c´omo éstas", 5, xor)
 // Resultado: Success(mjid%hpkaj$%f±jhj%ìvqdv)
@@ -160,14 +173,20 @@ procesar_mensaje("hola mundo! c´omo éstas", 5, xor)
 **2. Mensaje vacío:**
 ```scala
 procesar_mensaje("", 5, xor)
-// Resultado: Success()
+// Resultado: Failure(java.lang.IllegalArgumentException: El mensaje está vacío o es nulo)
 ```
 
-### Success con XOR
+**3. Clave inválida (k = 200, fuera del rango ASCII):**
+```scala
+procesar_mensaje("scala", 200, xor)
+// Resultado: Failure(java.lang.IllegalArgumentException: Clave inválida para XOR: 200 (debe estar entre 0 y 127))
+```
+
+### Success y Failure con XOR
 
 <img width="653" height="220" alt="caputra_succes_XOR" src="https://github.com/user-attachments/assets/fc8fdda6-8ec2-4ada-9519-028ee4be246b" />
 
-**Por qué no dio error en la lambda XOR?:** Porque  esta lambda trabaja a nivel de bits sobre el código del carácter, así que `c ^ k` siempre se puede calcular, por el otro lado, la lambda Cesar depende del alfabeto y por eso necesita validación
+**Por qué no dio error en la lambda XOR?:** Porque esta función trabaja a nivel de bits sobre el código del carácter, así que `c ^ k` siempre se puede calcular, por el otro lado, la función Cesar depende del alfabeto y por eso necesita validación
 
 ---
 
@@ -193,17 +212,17 @@ En cambio, césar es una suma modular: `(pos + k) mod 26`. Para revertirla hay q
 
 ### 3. ¿Cómo ayuda el tipado estático a prevenir errores al pasar funciones como argumentos?
 
-La firma `(Char, Int) => Char` obliga a que la lambda recibida:
+La firma `(Char, Int) => Char` obliga a que la función recibida:
 - Reciba exactamente un `Char` y un `Int` (no se puede pasar una función que reciba `String`)
 - Devuelva exactamente un `Char` (no se puede devolver `Int` o `String`)
 
-Si se pasa una lambda con tipo incorrecto, el compilador de Scala rechaza el código **antes de ejecutarlo**, evitando errores en tiempo de ejecución.
+Si se pasa una función con tipo incorrecto, el compilador de Scala rechaza el código **antes de ejecutarlo**, evitando errores en tiempo de ejecución.
 
 ---
 
 ## Conclusión
 
-Este mini proyecto demuestra el uso de funciones de orden superior en Scala. Al pasar lambdas como parámetros se logra:
+Este mini proyecto demuestra el uso de funciones de orden superior en Scala. Al pasar funciones como parámetros se logra:
 - **Flexibilidad:** la misma función `procesar_mensaje` sirve para César y XOR sin modificar su código.
 - **Robustez:** el uso de `Try` captura excepciones y evita que el programa explote
-- **Concisión:** las lambdas expresan la lógica de cifrado en pocas líneas.
+- **Concisión:** las funciones expresan la lógica de cifrado en pocas líneas.
