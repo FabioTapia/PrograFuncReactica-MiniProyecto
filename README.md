@@ -171,7 +171,7 @@ procesar_mensaje("", 5, xor)
 
 ## Captura general del código
 
-![Captura del código](img/captura_funcion.png)
+<img width="2258" height="914" alt="codigo_en_general" src="https://github.com/user-attachments/assets/2fe6dd22-d8d0-45cd-9da7-09dd2c1133d0" />
 
 ---
 
