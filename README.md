@@ -160,7 +160,7 @@ procesar_mensaje(null, 3, cesar)
 
 ### Errores y Failure con Cesar
 
-<img width="813" height="299" alt="Manejo_errores_cesar" src="https://github.com/user-attachments/assets/bae98b0b-2d22-44e1-a13e-91eab30d1e95" />
+<img width="808" height="318" alt="errores_cesar" src="https://github.com/user-attachments/assets/d32cb57d-8c17-4bc0-bf3f-3f37ded17421" />
 
 ### Pruebas con XOR
 
@@ -184,7 +184,7 @@ procesar_mensaje("scala", 200, xor)
 
 ### Success y Failure con XOR
 
-<img width="653" height="220" alt="caputra_succes_XOR" src="https://github.com/user-attachments/assets/fc8fdda6-8ec2-4ada-9519-028ee4be246b" />
+<img width="817" height="234" alt="succes_failure_XOR" src="https://github.com/user-attachments/assets/89fbf514-e3f1-4d30-a22a-09b0e48b3dc8" />
 
 **Por qué no dio error en la lambda XOR?:** Porque esta función trabaja a nivel de bits sobre el código del carácter, así que `c ^ k` siempre se puede calcular, por el otro lado, la función Cesar depende del alfabeto y por eso necesita validación
 
@@ -192,7 +192,7 @@ procesar_mensaje("scala", 200, xor)
 
 ### Captura general del código
 
-<img width="2258" height="914" alt="codigo_en_general" src="https://github.com/user-attachments/assets/2fe6dd22-d8d0-45cd-9da7-09dd2c1133d0" />
+<img width="2420" height="1122" alt="codigo" src="https://github.com/user-attachments/assets/a218dc02-c421-48bb-abdb-3d6e832400a2" />
 
 ---
 
