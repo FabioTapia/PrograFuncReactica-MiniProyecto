@@ -186,7 +186,7 @@ procesar_mensaje("scala", 200, xor)
 
 <img width="817" height="234" alt="succes_failure_XOR" src="https://github.com/user-attachments/assets/89fbf514-e3f1-4d30-a22a-09b0e48b3dc8" />
 
-**Por qué no dio error en la lambda XOR?:** Porque esta función trabaja a nivel de bits sobre el código del carácter, así que `c ^ k` siempre se puede calcular, por el otro lado, la función Cesar depende del alfabeto y por eso necesita validación
+**Por qué no dio error en la función XOR con caracteres especiales?:** Porque esta función trabaja a nivel de bits sobre el código del carácter, así que `c ^ k` siempre se puede calcular sin importar si el carácter es una letra, un espacio, un símbolo o una tilde. Por el otro lado, la función César depende del alfabeto (solo A-Z) y por eso necesita validación de caracteres. Sin embargo, XOR sí valida la clave: debe estar en el rango ASCII (0-127), y si se pasa de ese rango lanza un `Failure` con `IllegalArgumentException`.
 
 ---
 
