@@ -2,7 +2,7 @@
 
 ## Descripción
 
-Este proyecto implementa un motor de cifrado utilizando funciones de orden superior en Scala. Se aplican dos métodos de cifrado (César y XOR) mediante lambdas pasadas como parámetros, con manejo de excepciones usando `Try`.
+Este proyecto implementa un motor de cifrado utilizando funciones de orden superior en Scala. Se aplican dos métodos de cifrado (César y XOR) mediante funciones pasadas como parámetros, con manejo de excepciones usando `Try`.
 
 ---
 
@@ -12,8 +12,8 @@ Este proyecto implementa un motor de cifrado utilizando funciones de orden super
 
 La función recibe tres parámetros:
 - **Mensaje** (`String`): el texto a cifrar
-- **Clave** (`Int`): La clave XOR para cifrar
-- **Función de cifrado** (`(Char, Int) => Char`): una lambda que sirve para tranformar cada caracter
+- **Clave** (`Int`): el desplazamiento (César) o la clave XOR
+- **Función de cifrado** (`(Char, Int) => Char`): una función que sirve para tranformar cada caracter
 
 La función aplica `map` sobre el mensaje y envuelve todo en un `Try` para capturar excepciones.
 
@@ -30,7 +30,7 @@ def procesar_mensaje(mensaje: String, clave: Int, cifrar: (Char, Int) => Char): 
 
 **¿Por qué es una función de orden superior?**
 
-## Porque recibe otra función (`cifrar`) como parámetro, necesario para no modificar la funcion principal y facilitando su uso.
+Porque recibe otra función (`cifrar`) como parámetro, necesario para no modificar la funcion principal y facilitando su uso.
 
 ---
 
